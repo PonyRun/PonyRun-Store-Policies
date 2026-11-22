@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FileScoper Privacy Policy</title>
+<meta name="description" content="Local file search and quick launcher for Windows">
+<style>
+:root{--fg:#1c1e21;--soft:#55606b;--bg:#fff;--bg2:#f6f7f9;--line:#e3e6ea;--acc:#1f6feb}
+@media(prefers-color-scheme:dark){:root{--fg:#e6e8eb;--soft:#9aa4b0;--bg:#16181c;--bg2:#1e2126;--line:#2c3038;--acc:#5b9dff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.78}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 64px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:28px;font-size:14px}
+.top a{color:var(--soft);text-decoration:none}.top a:hover{color:var(--acc)}
+.top .b{font-weight:600;color:var(--fg)}
+main h1{font-size:26px;line-height:1.35;margin:8px 0 22px;padding-bottom:14px;border-bottom:2px solid var(--line)}
+main h2{font-size:20px;margin:34px 0 12px}
+main h3{font-size:17px;margin:24px 0 10px}
+main ul,main ol{padding-left:24px}main li{margin:6px 0}
+main hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+main a{color:var(--acc)}
+main blockquote{margin:18px 0;padding:10px 16px;background:var(--bg2);border-left:3px solid var(--acc);color:var(--soft)}
+main code{background:var(--bg2);padding:2px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+th{background:var(--bg2);font-weight:600;white-space:nowrap}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--acc);background:var(--bg2)}
+.card .n{font-weight:600;font-size:17px}.card .d{color:var(--soft);font-size:14px;margin-top:4px}
+.meta{color:var(--soft);font-size:14px;margin:-8px 0 18px}
+@media(max-width:600px){body{font-size:15px}main h1{font-size:22px}main h2{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="b" href="../index.html">Pony Run · 隐私政策</a><a href="zh.html">中文</a></div>
+<main>
+<h1>FileScoper Privacy Policy</h1>
+<p><strong>Effective date: 2026-11-21</strong>
+<strong>Applies to: FileScoper 1.0</strong>
+<strong>Publisher: Pony Run</strong>
+<strong>Contact: Pony Run <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#80;&#111;&#110;&#121;&#95;&#82;&#117;&#110;&#64;&#49;&#50;&#54;&#46;&#99;&#111;&#109;">&#80;&#111;&#110;&#121;&#95;&#82;&#117;&#110;&#64;&#49;&#50;&#54;&#46;&#99;&#111;&#109;</a></strong></p>
+<hr />
+<h2>1. Overview</h2>
+<p>FileScoper (the "App") is a local file-search and quick-launch utility for Windows. It lets you locate files and programs with the keyboard by reading the file system index of your local NTFS volumes.</p>
+<p><strong>In one sentence: the App does not connect to the internet, does not upload anything, contains no telemetry or analytics SDK, and requires no account. All indexes, settings and logs stay on your own computer.</strong></p>
+<p>This policy explains what data the App processes on your device, why, where it is stored, how long it is kept, and how you can control and delete it.</p>
+<h2>2. What we do not do</h2>
+<p>The App <strong>does not</strong>:</p>
+<ul>
+<li>connect to the internet, and does not send, upload or sync any data to Pony Run or any third-party server;</li>
+<li>collect accounts, names, email addresses, phone numbers, contacts, location, biometric data, advertising identifiers or device fingerprints;</li>
+<li>embed telemetry, event tracking, crash reporting, usage statistics or automatic update checks;</li>
+<li>read, parse or upload the <strong>contents</strong> of your files (document text, image pixels, mail, chat logs, etc.);</li>
+<li>sell, rent or share any data for marketing purposes;</li>
+<li>show ads or build user profiles.</li>
+</ul>
+<h2>3. Data the App processes on your device</h2>
+<h3>3.1 File system metadata (required for the core feature)</h3>
+<p>To build a searchable index, the App reads <strong>file and folder metadata</strong> on local NTFS volumes, including: file/folder names, full paths, sizes, creation/modification times, file attributes, parent-directory references, volume labels and volume serial numbers.</p>
+<ul>
+<li>Preferred path: with administrator rights, read NTFS Master File Table (MFT) records through the Windows volume device (<code>FSCTL_ENUM_USN_DATA</code>), covering the whole volume;</li>
+<li>Fallback path: without administrator rights, perform ordinary directory traversal to obtain directory entry names and attributes, skipping reparse points and common system-noise directories;</li>
+<li><strong>File contents are never read.</strong> The App does not open your documents, images or databases to read the data inside them.</li>
+</ul>
+<p>File and folder names may themselves contain personal information (for example, a file named after a person). Such information exists <strong>only in local memory and in the local index snapshot</strong> and never leaves your device.</p>
+<h3>3.2 Search keywords</h3>
+<p>The strings you type into the search box are used only in local memory to match against the index, and may be written to the local diagnostics log (see 3.4). They are <strong>never uploaded</strong>.</p>
+<h3>3.3 Settings</h3>
+<p>The App stores functional settings: UI language, theme (dark/light), window opacity, index-cache on/off and cache lifetime, traversal fallback cap, skip-system-directories, double-click behavior, global hotkey and its on/off switch, whether to index removable volumes, and whether to start with Windows.</p>
+<h3>3.4 Diagnostics log</h3>
+<p>The App writes runtime diagnostics (app version tag, volume identifiers, index source and entry count, elapsed time, cache write results, search keywords, paths of opened files and related error messages, autostart sync results) to a local log file so that you can troubleshoot on your own. The log contains <strong>no file contents</strong> and is <strong>never uploaded automatically</strong>.</p>
+<h2>4. Where data is stored</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings</td>
+<td><code>%APPDATA%\FileScoperRS\settings.json</code></td>
+<td>Stores the settings listed in section 3.3</td>
+</tr>
+<tr>
+<td>Index snapshot cache</td>
+<td><code>%LOCALAPPDATA%\FileScoperRS\cache\index_&lt;volume&gt;.snap</code></td>
+<td>Speeds up the next launch and avoids repeated full-volume enumeration</td>
+</tr>
+<tr>
+<td>Diagnostics log</td>
+<td><code>%TEMP%\FileScoperRS_diagnostics.log</code></td>
+<td>Local troubleshooting</td>
+</tr>
+<tr>
+<td>Autostart entry (optional, on by default)</td>
+<td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, value name <code>FileScoper</code></td>
+<td>Starts the App after you sign in</td>
+</tr>
+</tbody>
+</table>
+<p>Portable mode: if the environment variables <code>FILESCOPER_SETTINGS_DIR</code> / <code>FILESCOPER_CACHE_DIR</code> are set, settings and cache are relocated to your chosen folders (for example next to the executable) for installation-free use.</p>
+<p>The App creates no hidden storage outside these paths and writes nothing to any cloud location.</p>
+<h2>5. Permissions</h2>
+<ul>
+<li><strong>Administrator rights (optional)</strong>: only when running elevated can the App read the NTFS Master File Table directly for the most complete whole-volume index. If you decline elevation, the App automatically falls back to ordinary directory traversal — still functional, but coverage is limited by the traversal fallback cap. The App never elevates itself without your consent.</li>
+<li><strong>Registry write</strong>: only when the "start with Windows" switch is on, the App writes a single Run value under the current user (HKCU); no administrator rights are needed and turning the switch off deletes that value.</li>
+<li><strong>Global hotkey, clipboard text, window messages</strong>: used to bring up the window and to reveal a file in Explorer, all handled locally.</li>
+</ul>
+<h2>6. Network transmission and third-party sharing</h2>
+<ul>
+<li>The App's build depends only on a UI toolkit (Slint) and Windows system APIs. It <strong>contains no networking library</strong>, so there is no outbound data channel.</li>
+<li>The App <strong>does not share, transfer or sell</strong> your data to any third party.</li>
+<li>Platform-side note: when you install or update the App through Microsoft Store, Microsoft processes Store-related account, purchase and (if you enable it) diagnostic data under its own privacy statement. The App does not take part in that process and cannot read that data.</li>
+</ul>
+<h2>7. Retention</h2>
+<ul>
+<li>Settings and index snapshots remain on your device <strong>until you delete them</strong>; snapshots are refreshed or overwritten on later launches according to the cache lifetime (24 hours by default);</li>
+<li>The diagnostics log is appended to and <strong>not cleaned automatically</strong>; it is retained until you delete it manually;</li>
+<li>The App keeps no server-side copy, because no server-side storage exists.</li>
+</ul>
+<h2>8. Your controls</h2>
+<ul>
+<li>In Settings you can disable the index cache, change the cache lifetime, change the traversal cap, disable autostart, and change or disable the hotkey;</li>
+<li>The "About" panel provides "open settings folder" and "open cache folder" buttons so you can inspect and clean these locations directly;</li>
+<li>You can quit the App from the system tray at any time;</li>
+<li>Deletion steps are in section 9.</li>
+</ul>
+<h2>9. Uninstall and data removal</h2>
+<p>Uninstalling the App does <strong>not</strong> automatically delete your settings, index snapshots or diagnostics log (they live in your user profile, not in the install directory). To remove everything:</p>
+<ol>
+<li>Uninstall FileScoper through Microsoft Store or Settings &gt; Apps;</li>
+<li>Turn off "start with Windows" in Settings first, or manually delete the <code>FileScoper</code> value under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>;</li>
+<li>Delete the folder <code>%APPDATA%\FileScoperRS</code> (settings);</li>
+<li>Delete the folder <code>%LOCALAPPDATA%\FileScoperRS</code> (index snapshot cache);</li>
+<li>Delete the file <code>%TEMP%\FileScoperRS_diagnostics.log</code> (diagnostics log);</li>
+<li>If you used portable mode, delete the folders you set via <code>FILESCOPER_SETTINGS_DIR</code> / <code>FILESCOPER_CACHE_DIR</code>.</li>
+</ol>
+<p>After these steps, no user data from the App remains on your device.</p>
+<h2>10. Children's privacy</h2>
+<p>The App is a general-purpose local system utility. It is not directed to children and does not knowingly collect personal information from children. Because the App collects and uploads no personal information, children using it transfer no data to the publisher or any third party. Parents or guardians with questions about local residual data can remove it as described in section 9.</p>
+<h2>11. Changes to this policy</h2>
+<ul>
+<li>This policy is updated alongside App releases; the current version is published with the app package and on the Store product page;</li>
+<li>If a material change occurs (for example, a new category of data collection or a new network feature), we will state it clearly in the release notes and update the effective date and applicable version at the top of this document;</li>
+<li>Continued use of an updated version means you have read the updated policy.</li>
+</ul>
+<h2>12. Contact</h2>
+<p>For any question, request or complaint about this policy or the App's data handling, contact:</p>
+<p><strong>Pony Run</strong>
+Email: <strong>Pony_Run@126.com</strong></p>
+<p>We will respond within a reasonable period (normally within 15 business days).</p>
+<hr />
+<p><em>This policy applies to FileScoper 1.0 and later versions unless a new policy is published for a later version. The Chinese version is authoritative; this English version is a reference translation.</em>
+<em>（内容由AI生成，仅供参考）</em></p>
+</main>
+<footer>© 2026 Pony Run · 联系：<a href="mailto:Pony_Run@126.com">Pony_Run@126.com</a></footer>
+</div>
+</body>
+</html>

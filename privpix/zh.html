@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrivPix 隐私政策</title>
+<meta name="description" content="本地图片隐私处理工具">
+<style>
+:root{--fg:#1c1e21;--soft:#55606b;--bg:#fff;--bg2:#f6f7f9;--line:#e3e6ea;--acc:#1f6feb}
+@media(prefers-color-scheme:dark){:root{--fg:#e6e8eb;--soft:#9aa4b0;--bg:#16181c;--bg2:#1e2126;--line:#2c3038;--acc:#5b9dff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.78}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 64px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:28px;font-size:14px}
+.top a{color:var(--soft);text-decoration:none}.top a:hover{color:var(--acc)}
+.top .b{font-weight:600;color:var(--fg)}
+main h1{font-size:26px;line-height:1.35;margin:8px 0 22px;padding-bottom:14px;border-bottom:2px solid var(--line)}
+main h2{font-size:20px;margin:34px 0 12px}
+main h3{font-size:17px;margin:24px 0 10px}
+main ul,main ol{padding-left:24px}main li{margin:6px 0}
+main hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+main a{color:var(--acc)}
+main blockquote{margin:18px 0;padding:10px 16px;background:var(--bg2);border-left:3px solid var(--acc);color:var(--soft)}
+main code{background:var(--bg2);padding:2px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+th{background:var(--bg2);font-weight:600;white-space:nowrap}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--acc);background:var(--bg2)}
+.card .n{font-weight:600;font-size:17px}.card .d{color:var(--soft);font-size:14px;margin-top:4px}
+.meta{color:var(--soft);font-size:14px;margin:-8px 0 18px}
+@media(max-width:600px){body{font-size:15px}main h1{font-size:22px}main h2{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="b" href="../index.html">Pony Run · 隐私政策</a><a href="en.html">English</a></div>
+<main>
+<h1>PrivPix 隐私政策</h1>
+<p><strong>生效日期：2026-11-21</strong>
+<strong>适用版本：PrivPix 1.0</strong>
+<strong>发布者：Pony Run</strong>
+<strong>联系方式：Pony Run <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#80;&#111;&#110;&#121;&#95;&#82;&#117;&#110;&#64;&#49;&#50;&#54;&#46;&#99;&#111;&#109;">&#80;&#111;&#110;&#121;&#95;&#82;&#117;&#110;&#64;&#49;&#50;&#54;&#46;&#99;&#111;&#109;</a></strong></p>
+<hr />
+<h2>1. 概述</h2>
+<p>PrivPix（以下简称"本应用"）是一款面向 Windows 的<strong>本地离线</strong>图像处理工具，提供图片放大、人脸修复与格式转换功能。图像处理全部在你自己的电脑上完成。</p>
+<p><strong>一句话摘要：图片不出本机。本应用不联网、不上传图片或任何数据、不含遥测与统计 SDK、不需要账号。</strong></p>
+<p>本政策说明本应用在本机处理哪些数据、为什么处理、保存在哪里、保留多久，以及你可以如何控制和删除它们。</p>
+<h2>2. 我们不做的事情</h2>
+<p>本应用<strong>不会</strong>：</p>
+<ul>
+<li>在运行期间访问互联网，也不会向 Pony Run 或任何第三方服务器发送、上传或同步图片、任务信息或任何数据；</li>
+<li>收集账号、姓名、邮箱、位置、生物识别（含人脸特征）信息、广告标识符或设备指纹；</li>
+<li>内置遥测、埋点、崩溃上报或使用统计；</li>
+<li>将你的人脸特征或图片用于训练、识别、比对或任何模型改进；</li>
+<li>出售、出租或以营销目的共享任何数据；</li>
+<li>展示广告。</li>
+</ul>
+<h2>3. 本应用处理的数据类型</h2>
+<h3>3.1 你主动选择的图片</h3>
+<p>当你把图片拖入或选择上传时，图片会被写入<strong>本机</strong>的上传目录，并交给本机处理进程；处理结果写入<strong>本机</strong>的输出目录。整个链路的通信只发生在回环地址 <code>127.0.0.1</code>（本机进程内部），不经过任何外部网络。</p>
+<ul>
+<li>图片在本机以随机名称（10 位十六进制 ID 加原扩展名）保存，原始文件名仅用于生成输出文件名与界面显示；</li>
+<li>处理过程中会读取图片的像素数据、尺寸、色彩配置（ICC）与 EXIF 元数据（用于按方向自动摆正）；</li>
+<li>在"格式转换"模式下，若你保留默认的"保留元数据"选项，源图的 EXIF/ICC 元数据会被写入输出文件；若关闭该选项，则输出不带这些元数据；</li>
+<li>人脸修复使用的是随应用分发的开源模型参数，<strong>人脸检测与修复全部在本机 CPU/GPU（DirectML）上完成</strong>，不进行人脸识别、不建立身份、不比对、不上传人脸特征。</li>
+</ul>
+<h3>3.2 任务与临时数据</h3>
+<p>处理任务在内存中排队执行；中间结果、日志与临时文件写入本机的数据目录（见第 4 节）。任务 ID 为随机生成的本地标识，仅用于在一次会话中区分任务，不含任何设备或用户身份信息。</p>
+<h3>3.3 日志</h3>
+<p>本应用把运行日志（启动信息、版本、作者、单实例检测、界面初始化错误、任务异常堆栈等）写入本机日志文件，用于你自行排障。日志<strong>不会自动上传</strong>。</p>
+<h3>3.4 设置项</h3>
+<p>界面与处理选项（输出格式、质量、是否保留元数据、放大倍数、是否启用面部修复等）随会话在本地使用与保存。</p>
+<h2>4. 数据存放位置</h2>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>位置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上传的原图</td>
+<td><code>%LOCALAPPDATA%\PrivPix\data\input</code></td>
+<td>本次处理的原图副本</td>
+</tr>
+<tr>
+<td>处理结果</td>
+<td><code>%LOCALAPPDATA%\PrivPix\data\output</code></td>
+<td>输出图片，供你预览与另存</td>
+</tr>
+<tr>
+<td>临时文件</td>
+<td><code>%LOCALAPPDATA%\PrivPix\data\temp</code></td>
+<td>处理中间数据</td>
+</tr>
+<tr>
+<td>运行日志</td>
+<td><code>%LOCALAPPDATA%\PrivPix\data\privpix.log</code></td>
+<td>本地排障</td>
+</tr>
+<tr>
+<td>模型权重（只读资源）</td>
+<td>应用安装目录内的 <code>models\</code></td>
+<td>随应用分发，不做写入</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>若设置了环境变量 <code>PRIVPIX_DATA</code>，数据目录会改存到你指定的位置；</li>
+<li>从源码方式运行时，数据目录位于项目目录下的 <code>data\</code>；</li>
+<li>应用安装目录内的资源为只读，运行期不写入。</li>
+</ul>
+<h2>5. 权限与网络说明</h2>
+<ul>
+<li>本应用运行时会启动一个<strong>仅监听本机回环地址 127.0.0.1</strong> 的本地服务，用于界面与处理进程之间的通信。该端口不对外网开放，也不接受来自其他设备的连接。</li>
+<li>界面使用系统内置的 Microsoft Edge WebView2 组件渲染。WebView2 由 Microsoft 提供并按 Microsoft 条款运行；本应用加载的页面全部是本地资源，页面不发起外部网络请求。</li>
+<li>读取你选择的图片需要普通文件读取权限；写入输出文件写入上述本机目录；不需要管理员权限。</li>
+</ul>
+<h2>6. 联网情形说明（重要）</h2>
+<ul>
+<li><strong>通过 Microsoft Store 安装的版本</strong>：开源模型权重已随应用包一并分发，运行期<strong>完全离线</strong>，本应用不会发起任何下载请求。</li>
+<li><strong>从源码运行的开发/自建版本</strong>：模型权重不随代码仓库分发，需要你自己运行仓库中的 <code>download_models.py</code> 脚本，从 <code>hf-mirror.com</code> 或 <code>huggingface.co</code> 手动拉取约 390 MB 的开源权重。该脚本是你主动执行的独立操作，运行时本应用本身并未启动；下载完成后本应用同样完全离线工作。若权重缺失，本应用会直接报错提示，<strong>不会自动联网下载</strong>。</li>
+<li>需要说明的平台侧行为：通过 Microsoft Store 安装或更新时，Microsoft 按其自身隐私声明处理商店相关的账号、购买与（若你开启）诊断数据；本应用不参与该过程。</li>
+</ul>
+<h2>7. 第三方组件</h2>
+<p>本应用内置并使用以下开源组件，它们均在本机运行，<strong>不接收、不上传任何数据</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>用途</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RealESRGAN</td>
+<td>图像超分辨率放大</td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td>GFPGAN</td>
+<td>人脸修复</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>YuNet</td>
+<td>人脸检测</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>ONNX Runtime (DirectML)</td>
+<td>本机模型推理</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Microsoft Edge WebView2</td>
+<td>界面渲染</td>
+<td>Microsoft 条款</td>
+</tr>
+</tbody>
+</table>
+<p>此外，在源码构建中会用到开源 Python 库（如 Pillow 等）进行图像读写与编码。</p>
+<h2>8. 第三方共享</h2>
+<p>本应用<strong>不向任何第三方共享、转让或出售</strong>你的图片或数据。唯一的例外是你在法律上有义务提供数据，且该数据本身已在你自己的设备上——本应用不持有任何可被提供的服务器端副本。</p>
+<h2>9. 保留期限</h2>
+<ul>
+<li>上传原图、输出图与临时文件保留在你的设备上，<strong>直到你删除它们</strong>（界面提供删除功能）或手动清理目录；</li>
+<li>日志文件持续追加，<strong>不会自动清理</strong>，保留至你手动删除；</li>
+<li>本应用不保留任何服务器端副本，因为不存在服务器端存储。</li>
+</ul>
+<h2>10. 你的控制权</h2>
+<ul>
+<li>在界面中删除单张图片/结果，或直接清理第 4 节的 <code>input</code> / <code>output</code> / <code>temp</code> 目录；</li>
+<li>在格式转换时选择是否保留元数据；</li>
+<li>通过环境变量 <code>PRIVPIX_DATA</code> 把数据目录定向到你希望的位置（例如加密盘）；</li>
+<li>不将敏感图片放入本应用，或在使用后立即清理目录。</li>
+</ul>
+<h2>11. 卸载与数据清除</h2>
+<p>卸载本应用<strong>不会</strong>自动删除你数据目录中的图片与日志（它们位于用户目录，而非安装目录）。如需彻底清除：</p>
+<ol>
+<li>通过 Microsoft Store 或"设置 &gt; 应用"卸载 PrivPix；</li>
+<li>删除目录 <code>%LOCALAPPDATA%\PrivPix</code>（含 <code>input</code>、<code>output</code>、<code>temp</code>、<code>privpix.log</code>）；</li>
+<li>若使用过 <code>PRIVPIX_DATA</code> 或从源码运行，删除对应数据目录；</li>
+<li>模型权重随应用安装目录一并被卸载清除，无需单独处理。</li>
+</ol>
+<p><strong>提示</strong>：界面内的"删除"操作是直接删除文件，不进入回收站。若你需要留存，请先另存到其他位置。</p>
+<h2>12. 儿童隐私</h2>
+<p>本应用是通用的本地图像处理工具，不面向儿童设计，也不会有意收集儿童的个人信息（包括儿童的人脸图像）。由于本应用不收集、不上传任何数据，儿童使用本应用不会向发布者或第三方传输数据。家长或监护人应避免让儿童处理包含个人隐私的图片，并可按第 11 节清除本地数据。</p>
+<h2>13. 本政策的变更</h2>
+<ul>
+<li>本政策随应用版本更新，最新版本随应用包与商店商品页面一并发布；</li>
+<li>若发生实质性变更（例如新增联网功能、新增数据收集类型或新增云端处理），我们会在更新说明中明确提示，并更新文首的生效日期与适用版本；</li>
+<li>继续使用更新后的版本，表示你已阅读更新后的政策。</li>
+</ul>
+<h2>14. 联系方式</h2>
+<p>对本政策或本应用的数据处理有任何疑问、请求或投诉，请联系：</p>
+<p><strong>Pony Run</strong>
+电子邮箱：<strong>Pony_Run@126.com</strong></p>
+<p>我们会在合理期限内答复（通常为 15 个工作日内）。</p>
+<hr />
+<p><em>本政策适用于 PrivPix 1.0 及后续版本，除非新版本另行发布政策。政策语言以中文版为准，英文版为对照翻译。</em>
+<em>（内容由AI生成，仅供参考）</em></p>
+</main>
+<footer>© 2026 Pony Run · 联系：<a href="mailto:Pony_Run@126.com">Pony_Run@126.com</a></footer>
+</div>
+</body>
+</html>

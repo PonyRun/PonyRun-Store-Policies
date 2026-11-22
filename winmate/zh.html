@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winmate 隐私政策</title>
+<meta name="description" content="系统状态体检与调优工具">
+<style>
+:root{--fg:#1c1e21;--soft:#55606b;--bg:#fff;--bg2:#f6f7f9;--line:#e3e6ea;--acc:#1f6feb}
+@media(prefers-color-scheme:dark){:root{--fg:#e6e8eb;--soft:#9aa4b0;--bg:#16181c;--bg2:#1e2126;--line:#2c3038;--acc:#5b9dff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.78}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 64px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:28px;font-size:14px}
+.top a{color:var(--soft);text-decoration:none}.top a:hover{color:var(--acc)}
+.top .b{font-weight:600;color:var(--fg)}
+main h1{font-size:26px;line-height:1.35;margin:8px 0 22px;padding-bottom:14px;border-bottom:2px solid var(--line)}
+main h2{font-size:20px;margin:34px 0 12px}
+main h3{font-size:17px;margin:24px 0 10px}
+main ul,main ol{padding-left:24px}main li{margin:6px 0}
+main hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+main a{color:var(--acc)}
+main blockquote{margin:18px 0;padding:10px 16px;background:var(--bg2);border-left:3px solid var(--acc);color:var(--soft)}
+main code{background:var(--bg2);padding:2px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+th{background:var(--bg2);font-weight:600;white-space:nowrap}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--acc);background:var(--bg2)}
+.card .n{font-weight:600;font-size:17px}.card .d{color:var(--soft);font-size:14px;margin-top:4px}
+.meta{color:var(--soft);font-size:14px;margin:-8px 0 18px}
+@media(max-width:600px){body{font-size:15px}main h1{font-size:22px}main h2{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="b" href="../index.html">Pony Run · 隐私政策</a><a href="en.html">English</a></div>
+<main>
+<h1>Winmate 隐私政策</h1>
+<p>最后更新：2026-11-19
+适用版本：Winmate 0.3.0（Microsoft Store 包标识 <code>PonyRun.Winmate</code>）</p>
+<h2>一、总则</h2>
+<p>Winmate（以下简称"本程序"）是一款在本机运行的系统状态体检与调优工具，由 Pony Run 开发并发布。本程序<strong>不联网、无账号体系、不收集任何个人数据</strong>。</p>
+<h2>二、我们不收集什么</h2>
+<p>本程序：</p>
+<ul>
+<li>不连接任何远程服务器，也不发起任何 HTTP/HTTPS 请求；</li>
+<li>不含遥测、埋点、崩溃上报、统计 SDK；</li>
+<li>不申请、不读取与功能无关的个人信息（联系人、短信、通话记录、相册、精确位置、麦克风、摄像头等）；</li>
+<li>不读取、不上传您的文档、图片、聊天记录等任何个人文件内容；</li>
+<li>不出售、不共享、不向第三方披露任何数据。</li>
+</ul>
+<h2>三、本机读写的数据</h2>
+<p>为完成体检与调优，本程序在您的设备上读取以下系统信息，<strong>全部仅在本机处理</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>数据类别</th>
+<th>用途</th>
+<th>是否离开本机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU、内存、磁盘、电池、主板型号等硬件信息</td>
+<td>硬件体检页展示</td>
+<td>否</td>
+</tr>
+<tr>
+<td>已安装服务与开机启动项的列表和状态</td>
+<td>服务页/启动项页展示与白名单内调整</td>
+<td>否</td>
+</tr>
+<tr>
+<td>系统版本、运行时长、电源计划、视觉效果设置</td>
+<td>概览与建议引擎判定</td>
+<td>否</td>
+</tr>
+<tr>
+<td>磁盘占用与可清理垃圾清单</td>
+<td>空间清理页</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>本程序在 <code>%LOCALAPPDATA%\Winmate-rs</code> 目录下保存以下本地文件，卸载时可一并删除：</p>
+<ul>
+<li><code>settings.json</code>：您的偏好设置（语言、阈值、告警开关、开机自启开关等）；</li>
+<li>快照文件：每次执行系统变更前自动生成的还原点；</li>
+<li>运行日志（<code>.jsonl</code>）：记录本程序自身的操作留痕，便于回滚与自查。</li>
+</ul>
+<p>以上文件<strong>永不外发</strong>，您可随时通过界面中的"打开数据目录"自行查看或删除。</p>
+<h2>四、系统变更的边界</h2>
+<p>本程序只允许对<strong>固定白名单</strong>内的项目做修改：15 项服务启动类型、10 项开机启动项、4 项视觉效果、3 套电源方案、休眠与存储感知。</p>
+<p>Defender、Windows Update、防火墙、BitLocker 等安全相关项<strong>一律不触碰</strong>。每次修改前自动落快照，修改后读回校验，失败即回滚。</p>
+<h2>五、权限说明</h2>
+<ul>
+<li>只读体检功能在标准用户权限下即可完成；</li>
+<li>修改服务的启动类型、调整电源方案等操作需要管理员权限，本程序会在执行前明确提示并请您确认；</li>
+<li>本程序不会静默提权，也不会在后台绕过用户确认执行任何写操作。</li>
+</ul>
+<h2>六、儿童隐私</h2>
+<p>本程序不面向儿童设计，也不收集任何年龄或身份信息。</p>
+<h2>七、政策变更</h2>
+<p>若本政策发生变更，将在新版本发布说明中注明，并在程序"关于"界面提供当前版本政策的入口。</p>
+<h2>八、联系方式</h2>
+<p>如对本政策有疑问，可联系：Pony_Run@126.com</p>
+</main>
+<footer>© 2026 Pony Run · 联系：<a href="mailto:Pony_Run@126.com">Pony_Run@126.com</a></footer>
+</div>
+</body>
+</html>
